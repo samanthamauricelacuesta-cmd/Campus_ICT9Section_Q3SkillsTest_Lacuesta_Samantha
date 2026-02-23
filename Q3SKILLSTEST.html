@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Test</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f0ea;x
+        background-image: radial-gradient(#e6b8c2 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+        margin: 0;
+        color: #4b2e2b;
+    }
+
+
+
+
+
+
+
+
+
+    .navbar {
+        background: #3a1f1b;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .navbar .brand {
+        font-family: "Brush Script MT", cursive;
+        font-size: 26px;
+        color: #f7e9e3;
+        text-decoration: none;
+    }
+
+    .navbar a {
+        color: #f7e9e3;
+        text-decoration: none;
+        margin-left: 15px;
+        font-size: 14px;
+    }
+
+    .navbar a:hover {
+        text-decoration: underline;
+    }
+
+    /* CARD */
+    .card {
+        max-width: 1200px;
+        width: 92%;
+        margin: 40px auto;
+        background: #fffaf5;
+        border-radius: 0px;
+        padding: 40px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        border: 2px dashed #d2a29f;
+    }
+
+    h1 {
+        font-family: "Brush Script MT", cursive;
+        text-align: center;
+        color: #b56576;
+        font-size: 42px;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: 13px;
+        margin-bottom: 25px;
+        color: #7a4a44;
+    }
+
+    .layout {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .left {
+        flex: 1;
+        min-width: 260px;
+    }
+
+    .right {
+        flex: 1.5; /* form gets more space */
+        min-width: 260px;
+    }
+
+    .profile {
+        text-align: center;
+    }
+
+    .profile img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #b56576;
+        margin-bottom: 12px;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: bold;
+        display: block;
+        margin-top: 12px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"] {
+        width: 100%;
+        padding: 9px;
+        border-radius: 8px;
+        border: 1px solid #c9a19b;
+        margin-top: 6px;
+        outline: none;
+        background: #fff;
+    }
+
+    input:focus {
+        border-color: #b56576;
+    }
+
+    .btn {
+        background: #b56576;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 16px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .btn:hover {
+        background: #8b3f50;
+    }
+
+    .terms {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 12px;
+        color: #6a4b45;
+        margin: 20px 0 30px;
+    }
+</style>
+</head>
+<body>
+
+--------
+<div class="navbar">
+    <a href="#" class="brand">Chic Transit</a>
+    <div>
+        <a href="#">Home</a>
+        <a href="#">Fare Matrix</a>
+        <a href="#">Schedule</a>
+        <a href="#">Help</a>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="card">
+    <h1>Registration</h1>
+    <p class="subtitle">+ Create your account below +</p>
+
+    <div class="layout">
+
+
+        <div class="left profile">
+            <img id="preview" src="https://via.placeholder.com/150" alt="Profile Preview">
+            <input type="file" id="photo" accept="image/*">
+            <button class="btn" type="button" onclick="uploadPhoto()">Upload Photo</button>
+        </div>
+
+
+
+
+
+        <div class="right">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname">
+
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname">
+
+            <label for="age">Age</label>
+            <input type="number" id="age">
+
+            <label for="contact">Contact</label>
+            <input type="text" id="contact">
+
+            <label for="email">Email</label>
+            <input type="email" id="email">
+
+            <label for="user">Username</label>
+            <input type="text" id="user">
+
+            <label for="pass">Password</label>
+            <input type="password" id="pass">
+
+            <div class="terms">
+                <input type="checkbox" id="terms"> I agree to the terms and conditions
+            </div>
+
+            <button class="btn" type="button" onclick="createAccount()">Create Account</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    Samantha Lacuesta | 9 - Topaz ©2026
+</footer>
+
+<script>
+function uploadPhoto() {
+    const input = document.getElementById("photo");
+    const preview = document.getElementById("preview");
+
+    if (input.files.length > 0) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+        alert("Profile photo uploaded!");
+    } else {
+        alert("Please choose a photo first.");
+    }
+}
+
+function createAccount() {
+   
+   
+    let fname = document.getElementById("fname").value.trim();
+ 
+    let lname = document.getElementById("lname").value.trim();
+  
+    let age = document.getElementById("age").value;
+  
+    let contact = document.getElementById("contact").value.trim();
+  
+    let email = document.getElementById("email").value.trim();
+  
+    let user = document.getElementById("user").value.trim();
+  
+    let pass = document.getElementById("pass").value.trim();
+  
+    let terms = document.getElementById("terms").checked;
+
+    if (!fname || !lname || !age || !contact || !email || !user || !pass) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    if (age <= 0) {
+        alert("Please enter a valid age.");
+        return;
+    }
+
+    if (!terms) {
+        alert("Please accept the terms and conditions.");
+        return;
+    }
+
+    alert("Account successfully created for " + fname + "!");
+}
+</script>
+
+</body>
+</html>
+
+
